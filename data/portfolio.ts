@@ -18,8 +18,8 @@ export const profile = {
 
 export const heroKpis = [
   { value: 2.5, prefix: "", suffix: " tỷ", decimals: 1, label: "Ngân sách quản trị / tháng", note: "2,0 – 2,5 tỷ VNĐ" },
-  { value: 73.7, prefix: "", suffix: " tỷ", decimals: 1, label: "Doanh thu Edupia / 17 tháng", note: "ROAS TB 2,42x" },
-  { value: 57.62, prefix: "", suffix: "x", decimals: 2, label: "ROI TikTok Shop GMV Max", note: "1,94 tỷ GMV / 90 ngày" },
+  { value: 7.2, prefix: "", suffix: " lần", decimals: 1, label: "Tăng trưởng doanh thu Edupia", note: "T05/2025 → T06/2026 · ROAS TB 2,42x" },
+  { value: 18, prefix: "", suffix: " lần", decimals: 0, label: "Tăng trưởng GMV TikTok Shop", note: "~30 tr → ~540 tr/tháng · ROI 50,7x" },
   { value: 70, prefix: "", suffix: "%", decimals: 0, label: "Tỷ lệ thu SĐT nhờ AI Chatbot", note: "từ 25–30%" },
 ];
 
@@ -31,16 +31,16 @@ export const highlights = [
   },
   {
     metric: "Doanh thu & ROAS (Edupia)",
-    value: "73,7 tỷ VNĐ / 17 tháng",
-    context: "Đỉnh 7,9 tỷ/tháng (T06/2026), ROAS TB 2,42x (3,0–3,5x giai đoạn tăng trưởng), giảm 20% CPA.",
+    value: "Doanh thu x7,2 sau 13 tháng",
+    context: "ROAS TB 2,42x trong 17 tháng, đỉnh 3,9x (T06/2026); 3 tháng liên tiếp đạt mức cao nhất (T06–T08/2026); giảm 20% CPA.",
   },
   {
-    metric: "TikTok Shop GMV Max",
-    value: "ROI 57,62x",
-    context: "33,75 triệu chi phí → 5.224 đơn, 1,94 tỷ GMV. CPO chỉ 6.461 VNĐ (ngành Thời trang).",
+    metric: "TikTok Shop GMV Max (Seleen.me)",
+    value: "GMV tăng ~18 lần",
+    context: "Tiếp nhận T11/2025 khi GMV ~30 triệu/tháng → TB ~540 triệu/tháng năm 2026, đỉnh 740 triệu. 119,6 triệu chi phí QC → 6,07 tỷ GMV, 16.587 đơn, CPO 7.211đ.",
   },
   {
-    metric: "Global Ecommerce (US & EU)",
+    metric: "Global Ecommerce (US & EU) · Freelance",
     value: "~90.400 USD/tháng",
     context: "Ngân sách cao điểm 1.500–2.500 USD/ngày, ROAS tổng hợp 2,26x có lãi ròng.",
   },
@@ -51,27 +51,27 @@ export const highlights = [
   },
 ];
 
-// Nguồn: Power BI nội bộ (Hình 1 trong portfolio). Đơn vị: tỷ VNĐ.
-// Chi phí = Doanh thu / ROAS (làm tròn) — tổng khớp 30,4 tỷ.
+// Nguồn: Power BI nội bộ. Số tuyệt đối đã ẩn để bảo mật dữ liệu công ty cũ.
+// revenue = CHỈ SỐ doanh thu (T05/2025 = 100). cost dùng cùng thang đo nên ROAS = revenue / cost giữ nguyên.
 export const edupiaMonthly = [
-  { month: "T05/25", revenue: 1.1, roas: 0.7 },
-  { month: "T06/25", revenue: 1.3, roas: 1.0 },
-  { month: "T07/25", revenue: 4.7, roas: 2.8 },
-  { month: "T08/25", revenue: 4.1, roas: 2.3 },
-  { month: "T09/25", revenue: 5.2, roas: 3.4 },
-  { month: "T10/25", revenue: 4.3, roas: 2.4 },
-  { month: "T11/25", revenue: 3.9, roas: 2.1 },
-  { month: "T12/25", revenue: 4.1, roas: 2.1 },
-  { month: "T01/26", revenue: 3.7, roas: 2.1 },
-  { month: "T02/26", revenue: 2.1, roas: 2.0 },
-  { month: "T03/26", revenue: 4.4, roas: 2.0 },
-  { month: "T04/26", revenue: 4.1, roas: 1.9 },
-  { month: "T05/26", revenue: 5.3, roas: 2.7 },
-  { month: "T06/26", revenue: 7.9, roas: 3.9 },
-  { month: "T07/26", revenue: 7.1, roas: 3.2 },
-  { month: "T08/26", revenue: 6.4, roas: 2.9 },
-  { month: "T09/26", revenue: 3.9, roas: 2.9 },
-].map((m) => ({ ...m, cost: Math.round((m.revenue / m.roas) * 100) / 100 }));
+  { month: "T05/25", revenue: 100, roas: 0.7 },
+  { month: "T06/25", revenue: 118, roas: 1.0 },
+  { month: "T07/25", revenue: 427, roas: 2.8 },
+  { month: "T08/25", revenue: 373, roas: 2.3 },
+  { month: "T09/25", revenue: 473, roas: 3.4 },
+  { month: "T10/25", revenue: 391, roas: 2.4 },
+  { month: "T11/25", revenue: 355, roas: 2.1 },
+  { month: "T12/25", revenue: 373, roas: 2.1 },
+  { month: "T01/26", revenue: 336, roas: 2.1 },
+  { month: "T02/26", revenue: 191, roas: 2.0 },
+  { month: "T03/26", revenue: 400, roas: 2.0 },
+  { month: "T04/26", revenue: 373, roas: 1.9 },
+  { month: "T05/26", revenue: 482, roas: 2.7 },
+  { month: "T06/26", revenue: 718, roas: 3.9 },
+  { month: "T07/26", revenue: 645, roas: 3.2 },
+  { month: "T08/26", revenue: 582, roas: 2.9 },
+  { month: "T09/26", revenue: 355, roas: 2.9 },
+].map((m) => ({ ...m, cost: Math.round(m.revenue / m.roas) }));
 
 export const pillars = [
   {
@@ -99,7 +99,7 @@ export const pillars = [
 export type CaseKey = "edupia" | "kol" | "tiktok" | "global" | "ai";
 
 export const caseTabs: { key: CaseKey; label: string; industry: string }[] = [
-  { key: "edupia", label: "Edupia 73,7 tỷ", industry: "EdTech" },
+  { key: "edupia", label: "Edupia x7,2", industry: "EdTech" },
   { key: "kol", label: "KOL/KOC", industry: "EdTech" },
   { key: "tiktok", label: "TikTok Shop", industry: "E-commerce" },
   { key: "global", label: "Global Dropship", industry: "E-commerce" },
@@ -115,11 +115,32 @@ export const kolCampaigns = [
 ];
 
 export const tiktokStats = [
-  { label: "Doanh thu gộp", value: "1.944.553.277đ", delta: "+11,98%", good: true },
-  { label: "Chi phí quảng cáo", value: "33.750.165đ", delta: "-10,61%", good: true },
-  { label: "Đơn hàng (SKU)", value: "5.224", delta: "+9,06%", good: true },
-  { label: "CPO", value: "6.461đ", delta: "-18,03%", good: true },
-  { label: "ROI", value: "57,62", delta: "+25,29%", good: true },
+  { label: "GMV 2026 (đến 9/12)", value: "6,07 tỷ", delta: "TB ~540 triệu/tháng", good: true },
+  { label: "Tăng trưởng GMV/tháng", value: "~18 lần", delta: "so với T10/2025 (~30 triệu)", good: true },
+  { label: "Chi phí QC 2026", value: "119,6 triệu", delta: "~2% GMV", good: true },
+  { label: "Đơn hàng 2026", value: "16.587", delta: "Giá trị TB ~366K/đơn", good: true },
+  { label: "ROI GMV Max 2026", value: "50,7x", delta: "CPO 7.211đ", good: true },
+];
+
+// Seleen.me – GMV & chi phí QC theo tháng (triệu VNĐ), CPO (VNĐ), dữ liệu TikTok Seller Center. Huy tiếp nhận từ T11/2025.
+export const tiktokMonthly = [
+  { month: "T07/25", gmv: 0.4, roi: 1.2, orders: 1, spend: 0.32, cpo: 322803 },
+  { month: "T08/25", gmv: 4.1, roi: 23.5, orders: 10, spend: 0.18, cpo: 17640 },
+  { month: "T09/25", gmv: 28.8, roi: 5.2, orders: 73, spend: 5.54, cpo: 75913 },
+  { month: "T10/25", gmv: 29.9, roi: 9.1, orders: 80, spend: 3.27, cpo: 40814 },
+  { month: "T11/25", gmv: 124.8, roi: 30.1, orders: 339, spend: 4.14, cpo: 12221 },
+  { month: "T12/25", gmv: 158.5, roi: 32.3, orders: 422, spend: 4.9, cpo: 11611 },
+  { month: "T01/26", gmv: 379.4, roi: 38.4, orders: 997, spend: 9.89, cpo: 9915 },
+  { month: "T02/26", gmv: 95.3, roi: 25.7, orders: 276, spend: 3.71, cpo: 13432 },
+  { month: "T03/26", gmv: 522.4, roi: 49.2, orders: 1504, spend: 10.63, cpo: 7065 },
+  { month: "T04/26", gmv: 612.3, roi: 44.3, orders: 1653, spend: 13.81, cpo: 8354 },
+  { month: "T05/26", gmv: 646.8, roi: 124.0, orders: 1798, spend: 5.21, cpo: 2900 },
+  { month: "T06/26", gmv: 623.2, roi: 47.9, orders: 1723, spend: 13.0, cpo: 7546 },
+  { month: "T07/26", gmv: 580.2, roi: 49.5, orders: 1606, spend: 11.73, cpo: 7303 },
+  { month: "T08/26", gmv: 521.2, roi: 40.1, orders: 1413, spend: 12.99, cpo: 9194 },
+  { month: "T09/26", gmv: 655.3, roi: 40.2, orders: 1780, spend: 16.31, cpo: 9161 },
+  { month: "T10/26", gmv: 740.0, roi: 90.2, orders: 1992, spend: 8.21, cpo: 4119 },
+  { month: "T11/26", gmv: 561.3, roi: 52.4, orders: 1486, spend: 10.71, cpo: 7209 },
 ];
 
 export const aiTools = [
@@ -169,6 +190,22 @@ export const skills = [
 // Kinh nghiệm — theo CV.
 export const experience = [
   {
+    company: "Seleen.me – TikTok Shop thời trang",
+    role: "TikTok Shop Performance · Freelance",
+    period: "11/2025 – nay",
+    projects: [
+      {
+        name: "TikTok Shop GMV Max",
+        period: "",
+        points: [
+          "Tiếp nhận shop khi GMV chỉ ~30 triệu/tháng; vận hành GMV Max, chọn Hero SKU, duy trì nhịp video ngắn.",
+          "Năm 2026: 6,07 tỷ GMV, 16.587 đơn với 119,6 triệu chi phí QC; đỉnh 740 triệu (T10/2026).",
+        ],
+        results: ["GMV ~18 lần/tháng", "ROI 50,7x", "CPO 7.211đ"],
+      },
+    ],
+  },
+  {
     company: "Educa Corporation",
     role: "Performance Marketing",
     period: "03/2023 – 09/2026",
@@ -182,7 +219,7 @@ export const experience = [
           "Tự thiết lập tracking Pixel, CAPI, GTM, GA4, UTM và kết nối CRM/BI.",
           "Phát triển Edupia AI thành sản phẩm tiềm năng; đạt trung bình 120% mục tiêu doanh thu/tháng.",
         ],
-        results: ["-20% CPA", "ROAS 3–3,5x giai đoạn tăng trưởng", "6–7 tỷ/tháng", "Chốt 18% → 26%"],
+        results: ["-20% CPA", "ROAS TB 2,42x · đỉnh 3,9x", "Doanh thu x7,2 (T05/25 → T06/26)", "Chốt 18% → 26%"],
       },
       {
         name: "Dự án Babilala – Uniclass",
@@ -196,8 +233,8 @@ export const experience = [
     ],
   },
   {
-    company: "Global Ecommerce – Dropshipping",
-    role: "Performance Marketing · US & EU",
+    company: "Global Ecommerce – Dropshipping (Freelance)",
+    role: "Performance Marketing Freelancer · US & EU",
     period: "06/2021 – 10/2022",
     projects: [
       {

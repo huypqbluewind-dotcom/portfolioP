@@ -13,7 +13,7 @@ const site = process.env.NEXT_PUBLIC_SITE_URL
 
 const title = "Phan Quang Huy | Performance Marketing Portfolio";
 const description =
-  "6+ năm Performance Marketing, quản trị 2–2,5 tỷ VNĐ/tháng trên Meta, TikTok, Zalo. Case study Edupia 73,7 tỷ, TikTok Shop ROI 57,62x, AI Chatbot nâng tỷ lệ thu SĐT lên 70%.";
+  "6+ năm Performance Marketing, quản trị 2–2,5 tỷ VNĐ/tháng trên Meta, TikTok, Zalo. Case study Edupia tăng trưởng doanh thu 7,2 lần, TikTok Shop GMV tăng ~18 lần, AI Chatbot nâng tỷ lệ thu SĐT lên 70%.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),

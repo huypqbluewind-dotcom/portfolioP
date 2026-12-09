@@ -6,8 +6,8 @@ import { edupiaMonthly } from "@/data/portfolio";
 
 // Các dòng "thông báo" lấy từ kết quả thật trong portfolio
 const feed = [
-  { tag: "Edupia", text: "Doanh thu T06/2026 đạt 7,9 tỷ · ROAS 3,91x", tone: "lime" },
-  { tag: "TikTok Shop", text: "CPO giảm còn 6.461đ · ROI 57,62x", tone: "good" },
+  { tag: "Edupia", text: "Doanh thu T06/2026 gấp 7,2 lần T05/2025 · ROAS 3,91x", tone: "lime" },
+  { tag: "TikTok Shop", text: "GMV/tháng tăng ~18 lần sau khi tiếp nhận · ROI 50,7x", tone: "good" },
   { tag: "AI Chatbot", text: "Tỷ lệ thu SĐT tăng từ 25–30% lên 70%", tone: "brand" },
   { tag: "Global", text: "~90.400 USD/tháng · ROAS 2,26x có lãi ròng", tone: "good" },
   { tag: "Sales", text: "Tỷ lệ chốt tăng từ 18% lên 26%", tone: "lime" },
@@ -39,9 +39,9 @@ export default function HeroDashboard() {
 
       <div className="grid grid-cols-3 divide-x divide-line border-b border-line">
         {[
-          ["Doanh thu", "73,7 tỷ", "text-fg"],
-          ["Chi phí", "30,4 tỷ", "text-cost"],
-          ["ROAS", "2,42x", "text-lime"],
+          ["Tăng trưởng", "7,2 lần", "text-fg"],
+          ["ROAS TB", "2,42x", "text-lime"],
+          ["ROAS đỉnh", "3,91x", "text-good"],
         ].map(([k, v, c]) => (
           <div key={k} className="px-4 py-3.5 sm:px-5">
             <p className="label">{k}</p>
@@ -68,13 +68,13 @@ export default function HeroDashboard() {
               cursor={{ stroke: "rgba(255,255,255,0.2)" }}
               contentStyle={{ background: "#0d1220", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, fontSize: 12 }}
               labelStyle={{ color: "#8a93a8" }}
-              formatter={(v) => [`${Number(v).toLocaleString("vi-VN")} tỷ`, "Doanh thu"]}
+              formatter={(v) => [`${Number(v).toLocaleString("vi-VN")}`, "Chỉ số doanh thu"]}
             />
             <Area type="monotone" dataKey="revenue" stroke="url(#hs)" strokeWidth={3} fill="url(#hg)" animationDuration={1800} />
           </AreaChart>
         </ResponsiveContainer>
       </div>
-      <p className="px-5 pb-1 text-[11px] text-muted">Doanh thu Edupia theo tháng · T05/2025 – T09/2026</p>
+      <p className="px-5 pb-1 text-[11px] text-muted">Chỉ số doanh thu Edupia (T05/2025 = 100) · T05/2025 – T09/2026</p>
 
       <div className="m-3 mt-3 flex items-center gap-3 rounded-2xl border border-line bg-black/30 px-4 py-3">
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-brand/20 text-sm">⚡</span>

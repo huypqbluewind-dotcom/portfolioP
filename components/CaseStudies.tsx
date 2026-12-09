@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { aiTools, caseTabs, kolCampaigns, tiktokStats, type CaseKey } from "@/data/portfolio";
-import EdupiaChart from "./EdupiaChart";
+import { aiTools, caseTabs, kolCampaigns, tiktokMonthly, tiktokStats, type CaseKey } from "@/data/portfolio";
+import { Bar, CartesianGrid, Cell, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import EdupiaChart, { Row } from "./EdupiaChart";
 
 
 export default function CaseStudies() {
@@ -77,7 +78,7 @@ function Edupia() {
           "Đồng bộ Ads – Landing Page – CRM qua Meta CAPI + UTM về Power BI để loại nhóm quảng cáo ra nhiều đơn rác.",
           "Từ nền ROAS 2,1–2,8x cuối 2025, đẩy ngân sách lên 2–2,5 tỷ/tháng mùa hè 2026.",
         ]}
-        result={["73,7 tỷ doanh thu / 17 tháng", "Đỉnh 7,9 tỷ (T06/2026), ROAS 3,91x", "Qualified Lead lên 60%", "Tỷ lệ chốt 18% → 26%", "Trung bình 120% mục tiêu doanh thu/tháng"]}
+        result={["Doanh thu gấp 7,2 lần sau 13 tháng (T05/25 → T06/26)", "ROAS TB 2,42x / 17 tháng, đỉnh 3,91x (T06/2026)", "Qualified Lead lên 60%", "Tỷ lệ chốt 18% → 26%", "Trung bình 120% mục tiêu doanh thu/tháng"]}
       />
     </div>
   );
@@ -154,23 +155,19 @@ function TikTok() {
           <div key={s.label} className="glass p-4">
             <p className="text-xs text-muted">{s.label}</p>
             <p className="mt-1 text-lg font-extrabold">{s.value}</p>
-            <p className={`text-xs font-semibold ${s.good ? "text-good" : "text-bad"}`}>{s.delta} vs 3 tháng trước</p>
+            <p className={`text-xs font-semibold ${s.good ? "text-good" : "text-bad"}`}>{s.delta}</p>
           </div>
         ))}
       </div>
-      <figure className="glass overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="images/tiktok-gmv-max.png" alt="Báo cáo TikTok Seller Center 90 ngày" className="w-full bg-white" />
-        <figcaption className="border-t border-line px-4 py-2.5 text-xs text-muted">Báo cáo thực tế từ TikTok Seller Center (90 ngày) · ngành Thời trang</figcaption>
-      </figure>
+      <TiktokChart />
       <Pss
-        problem="Shop thời trang trên TikTok Shop cần tăng sản lượng đơn nhưng phải giữ chặt chi phí trên mỗi đơn hàng (CPO)."
+        problem="Thương hiệu thời trang Seleen.me: trước T11/2025 shop gần như chưa có đơn, GMV chỉ ~30 triệu/tháng. Cần tăng sản lượng nhưng giữ chặt chi phí trên mỗi đơn (CPO)."
         solution={[
           "Tối ưu thuật toán phân phối tự động GMV Max trên TikTok Seller Center.",
           "Chọn lọc nhóm Hero SKU có tỷ lệ chuyển đổi cao và biên lợi nhuận tốt.",
           "Duy trì nhịp ra đơn đều qua hệ thống video ngắn.",
         ]}
-        result={["ROI 57,62x", "5.224 đơn / 90 ngày", "CPO 6.461đ (-18%)", "Chi phí giảm 10,6% nhưng doanh thu tăng 12%"]}
+        result={["GMV ~30 triệu → ~540 triệu/tháng (~18 lần)", "Đỉnh 740 triệu (T10/2026)", "6,07 tỷ GMV · 16.587 đơn năm 2026", "ROI 50,7x · CPO 7.211đ"]}
       />
     </div>
   );
@@ -179,7 +176,7 @@ function TikTok() {
 function Global() {
   return (
     <Pss
-      problem="Dropshipping thị trường Mỹ & châu Âu (06/2021 – 10/2022): cần tìm sản phẩm thắng nhanh và scale có lãi ròng với ngân sách USD."
+      problem="Dự án freelance Dropshipping thị trường Mỹ & châu Âu (06/2021 – 10/2022): cần tìm sản phẩm thắng nhanh và scale có lãi ròng với ngân sách USD."
       solution={[
         "Nghiên cứu hành vi tiêu dùng phương Tây, test 7–8 sản phẩm mới mỗi tuần trên Shopify/ShopBase.",
         "Tự thiết lập Meta Pixel + CAPI để chuẩn hóa tín hiệu Purchase.",
@@ -214,6 +211,84 @@ function Ai() {
         <span className="chip text-lime">Thu SĐT 25–30% → 70%</span>
         <span className="chip text-lime">Báo cáo tự động mỗi sáng</span>
       </div>
+    </div>
+  );
+}
+
+const vnf = (n: number, d = 0) => n.toLocaleString("vi-VN", { maximumFractionDigits: d, minimumFractionDigits: d });
+const toIdx = (v: unknown) => (v === null || v === undefined || v === "" ? null : Number(v));
+type TtRow = (typeof tiktokMonthly)[number];
+
+function TiktokChart() {
+  const [active, setActive] = useState<number | null>(null);
+  const d = active !== null ? tiktokMonthly[active] : null;
+  return (
+    <div className="glass p-4 sm:p-6">
+      <div>
+        <p className="label">TikTok Seller Center · Seleen.me · T07/2025 – T11/2026</p>
+        <h3 className="mt-1 text-lg font-bold">GMV, số đơn & ROI GMV Max theo tháng</h3>
+      </div>
+      <div className="mt-4 grid grid-cols-3 gap-2 text-center sm:gap-3">
+        {[
+          [d ? `GMV ${d.month}` : "GMV TB/tháng 2026", d ? `${vnf(d.gmv, 1)} tr` : "~540 tr", "text-fg"],
+          [d ? `Đơn ${d.month}` : "Đơn hàng 2026", d ? vnf(d.orders) : "16.587", "text-brand"],
+          [d ? `ROI ${d.month}` : "ROI 2026", d ? `${vnf(d.roi, 1)}x` : "50,7x", "text-lime"],
+        ].map(([k, v, c]) => (
+          <div key={k} className="rounded-xl border border-line bg-white/[0.03] px-2 py-2.5">
+            <p className="truncate text-[11px] text-muted sm:text-xs">{k}</p>
+            <p className={`mt-0.5 text-base font-extrabold sm:text-xl ${c}`}>{v}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 h-[280px] sm:h-[340px]">
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart
+            data={tiktokMonthly}
+            margin={{ top: 10, right: 0, left: -14, bottom: 0 }}
+            onMouseMove={(st) => setActive(toIdx(st?.activeTooltipIndex))}
+            onMouseLeave={() => setActive(null)}
+          >
+            <CartesianGrid vertical={false} stroke="rgba(255,255,255,0.06)" />
+            <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#8a93a8" }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
+            <YAxis yAxisId="g" tick={{ fontSize: 10, fill: "#8a93a8" }} tickFormatter={(v) => `${v}tr`} tickLine={false} axisLine={false} />
+            <YAxis yAxisId="r" orientation="right" tick={{ fontSize: 10, fill: "#d4ff3f" }} tickFormatter={(v) => `${v}x`} tickLine={false} axisLine={false} width={36} />
+            <Tooltip content={<TtTip />} cursor={{ fill: "rgba(255,255,255,0.06)" }} />
+            <Legend verticalAlign="top" height={26} iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: "#8a93a8" }} />
+            <ReferenceLine yAxisId="g" x="T11/25" stroke="#d4ff3f" strokeDasharray="4 4" label={{ value: "Tiếp nhận", position: "insideTopLeft", fill: "#d4ff3f", fontSize: 11 }} />
+            <Bar yAxisId="g" name="GMV (triệu)" dataKey="gmv" radius={[4, 4, 0, 0]} maxBarSize={22} fill="#5b8cff">
+              {tiktokMonthly.map((m, i) => (
+                <Cell key={m.month} fill={i >= 4 ? "#5b8cff" : "#3a4256"} />
+              ))}
+            </Bar>
+            <Line yAxisId="r" name="ROI" dataKey="roi" stroke="#d4ff3f" strokeWidth={2.5} dot={{ r: 3, fill: "#d4ff3f" }} activeDot={{ r: 6, fill: "#d4ff3f", stroke: "#06080d", strokeWidth: 2 }} />
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+      <p className="mt-3 text-xs text-muted">Rê chuột hoặc chạm vào từng tháng để xem chi tiết. Cột xám: trước khi tiếp nhận. ROI GMV Max = GMV / chi phí QC, tính trên toàn bộ GMV của shop (gồm cả đơn tự nhiên). T12/2026 chưa trọn tháng nên không đưa vào.</p>
+    </div>
+  );
+}
+
+function TtTip({ active, payload }: { active?: boolean; payload?: { payload: TtRow }[] }) {
+  if (!active || !payload?.length) return null;
+  const m = payload[0].payload;
+  const i = tiktokMonthly.findIndex((x) => x.month === m.month);
+  const prev = i > 0 ? tiktokMonthly[i - 1] : null;
+  const mom = prev && prev.gmv > 0 ? ((m.gmv - prev.gmv) / prev.gmv) * 100 : null;
+  const aov = m.orders ? (m.gmv * 1e6) / m.orders : 0;
+  return (
+    <div className="min-w-[210px] rounded-xl border border-white/10 bg-[#0d1220]/95 px-3.5 py-3 text-xs shadow-xl backdrop-blur">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <span className="text-sm font-bold text-fg">{m.month}</span>
+        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-muted">{i >= 4 ? "Huy vận hành" : "Trước tiếp nhận"}</span>
+      </div>
+      <Row dot="#5b8cff" k="GMV" v={`${vnf(m.gmv, 1)} triệu`} />
+      <Row k="Chi phí QC" v={`${vnf(m.spend, 2)} triệu`} />
+      <Row dot="#d4ff3f" k="ROI" v={`${vnf(m.roi, 1)}x`} />
+      <Row k="Đơn hàng" v={vnf(m.orders)} />
+      <Row k="CPO" v={`${vnf(m.cpo)}đ`} />
+      <Row k="Giá trị TB/đơn" v={`${vnf(aov / 1000)}K`} />
+      {mom !== null && <Row k="GMV so với tháng trước" v={`${mom >= 0 ? "+" : ""}${vnf(mom)}%`} color={mom >= 0 ? "#2ee59d" : "#ff6b6b"} />}
     </div>
   );
 }
