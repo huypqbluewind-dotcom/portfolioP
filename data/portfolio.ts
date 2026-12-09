@@ -8,8 +8,10 @@ export const profile = {
   phone: "0372 160 496",
   since: "05/2020",
   markets: "Việt Nam · Mỹ · Châu Âu",
-  summary:
-    "Hơn 6 năm thực chiến, trực tiếp quản trị ngân sách 2–2,5 tỷ VNĐ/tháng trên Meta, TikTok, Zalo. Tối ưu chuyển đổi toàn phễu bằng dữ liệu và tự động hóa vận hành bằng AI để tối đa biên lợi nhuận.",
+  summary: [
+    "Chuyên gia Performance Marketing với hơn 6 năm thực chiến, trực tiếp quản trị ngân sách 2–2,5 tỷ VNĐ/tháng và thúc đẩy tăng trưởng doanh thu đa thị trường (Việt Nam, Mỹ, Châu Âu).",
+    "Thế mạnh cốt lõi trong việc xây dựng chiến lược vít ngân sách đa nền tảng (Meta, TikTok, Zalo), tối ưu chuyển đổi toàn phễu bằng dữ liệu và tự động hóa quy trình vận hành thông qua AI & Marketing Automation để tối đa hóa biên lợi nhuận.",
+  ],
 };
 
 export const heroKpis = [

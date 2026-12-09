@@ -1,4 +1,5 @@
 import CaseStudies from "@/components/CaseStudies";
+import ChatbotDemo from "@/components/ChatbotDemo";
 import HeroDashboard from "@/components/HeroDashboard";
 import DemoSection from "@/components/DemoSection";
 import { CountUp, Glass, Reveal, Section } from "@/components/ui";
@@ -8,7 +9,8 @@ const nav = [
   ["ket-qua", "Kết quả"],
   ["case-study", "Case study"],
   ["phuong-phap", "Phương pháp"],
-  ["demo", "Demo"],
+  ["demo", "Ads Optimizer"],
+  ["chatbot", "AI Chatbot"],
   ["kinh-nghiem", "Kinh nghiệm"],
 ];
 
@@ -45,18 +47,18 @@ export default function Home() {
         {/* HERO */}
         <section className="grid items-center gap-10 pb-10 pt-28 sm:pt-36 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
           <Reveal>
-            <span className="chip">
-              <span className="live-dot h-1.5 w-1.5 rounded-full bg-good" />
-              Sẵn sàng nhận dự án · {profile.markets}
-            </span>
-            <h1 className="mt-6 text-[48px] font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-7xl">
+            <h1 className="text-[48px] font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-7xl">
               {profile.name}
             </h1>
             <p className="mt-4 text-xl font-bold sm:text-2xl">
               <span className="grad-text">Performance Marketing</span>
-              <span className="text-muted"> × Growth × AI Automation</span>
+              <span className="text-muted"> | Growth Strategy & AI Automation</span>
             </p>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">{profile.summary}</p>
+            {profile.summary.map((para) => (
+              <p key={para} className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+                {para}
+              </p>
+            ))}
             <div className="mt-7 flex flex-wrap gap-2.5">
               <a href="#demo" className="group rounded-2xl bg-fg px-5 py-3.5 text-sm font-bold text-black transition hover:bg-lime">
                 Dùng thử công cụ <span className="inline-block transition group-hover:translate-x-1">→</span>
@@ -146,6 +148,21 @@ export default function Home() {
         <Section id="demo" kicker="Dùng thử" title="Ads Optimizer: công cụ tôi tự xây để vận hành ngân sách." sub="Trợ lý tối ưu quảng cáo Meta & TikTok cho team performance, dùng ngay trong Telegram.">
           <Reveal>
             <DemoSection />
+          </Reveal>
+        </Section>
+
+        {/* AI CHATBOT */}
+        <Section id="chatbot" kicker="Dùng thử" title="AI Chatbot: tư vấn 24/7, báo lead về Telegram." sub="Bot trả lời phụ huynh trên fanpage, xử lý băn khoăn về học phí, mất gốc, học online và xin SĐT. Mỗi hội thoại được đẩy về Telegram, kèm báo cáo 8h sáng và gợi ý marketing.">
+          <Reveal className="mb-6 grid grid-cols-3 gap-2 sm:max-w-xl">
+            {[["25–30% → 70%", "tỷ lệ thu SĐT"], ["24/7", "trả lời tức thì"], ["-60%", "thời gian research insight"]].map(([v, l]) => (
+              <div key={l} className="glass px-3 py-3 sm:px-4">
+                <p className="text-base font-extrabold text-lime sm:text-xl">{v}</p>
+                <p className="mt-0.5 text-[11.5px] text-muted sm:text-xs">{l}</p>
+              </div>
+            ))}
+          </Reveal>
+          <Reveal>
+            <ChatbotDemo />
           </Reveal>
         </Section>
 
