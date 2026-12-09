@@ -105,7 +105,7 @@ export default function Home() {
         </div>
 
         {/* 01 KẾT QUẢ — bento */}
-        <Section id="ket-qua" kicker="Dấu ấn hiệu suất" title="Số liệu thật, đối soát đến doanh thu thực thu." sub="EdTech · Global Dropshipping · Thời trang trên TikTok Shop.">
+        <Section id="ket-qua" kicker="Dấu ấn hiệu suất" sub="EdTech · Global Dropshipping · Thời trang trên TikTok Shop.">
           <div className="grid gap-3 md:grid-cols-6">
             {highlights.map((h, i) => (
               <Reveal key={h.metric} delay={i * 60} className={i < 2 ? "md:col-span-3" : "md:col-span-2"}>

@@ -47,7 +47,7 @@ export function Glass({ children, className = "", as: Tag = "div" }: { children:
   );
 }
 
-export function Section({ id, kicker, title, sub, children }: { id: string; kicker: string; title: string; sub?: string; children: React.ReactNode }) {
+export function Section({ id, kicker, title, sub, children }: { id: string; kicker: string; title?: string; sub?: string; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24 py-16 sm:py-24">
       <Reveal className="mb-10 max-w-3xl">
@@ -55,7 +55,7 @@ export function Section({ id, kicker, title, sub, children }: { id: string; kick
           <span className="h-1.5 w-1.5 rounded-full bg-lime" />
           {kicker}
         </span>
-        <h2 className="mt-4 text-[32px] font-extrabold leading-[1.08] tracking-tight sm:text-5xl">{title}</h2>
+        {title && <h2 className="mt-4 text-[32px] font-extrabold leading-[1.08] tracking-tight sm:text-5xl">{title}</h2>}
         {sub && <p className="mt-3 text-base text-muted sm:text-lg">{sub}</p>}
       </Reveal>
       {children}
