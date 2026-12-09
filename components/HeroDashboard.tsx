@@ -68,13 +68,13 @@ export default function HeroDashboard() {
               cursor={{ stroke: "rgba(255,255,255,0.2)" }}
               contentStyle={{ background: "#0d1220", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, fontSize: 12 }}
               labelStyle={{ color: "#8a93a8" }}
-              formatter={(v) => [`${Number(v).toLocaleString("vi-VN")}`, "Chỉ số doanh thu"]}
+              formatter={(v) => [`${(Number(v) / 100).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} lần`, "Doanh thu gấp T05/2025"]}
             />
             <Area type="monotone" dataKey="revenue" stroke="url(#hs)" strokeWidth={3} fill="url(#hg)" animationDuration={1800} />
           </AreaChart>
         </ResponsiveContainer>
       </div>
-      <p className="px-5 pb-1 text-[11px] text-muted">Chỉ số doanh thu Edupia (T05/2025 = 100) · T05/2025 – T09/2026</p>
+      <p className="px-5 pb-1 text-[11px] text-muted">Tăng trưởng doanh thu Edupia so với T05/2025 · T05/2025 – T09/2026</p>
 
       <div className="m-3 mt-3 flex items-center gap-3 rounded-2xl border border-line bg-black/30 px-4 py-3">
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-brand/20 text-sm">⚡</span>

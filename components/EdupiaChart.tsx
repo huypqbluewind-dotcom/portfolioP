@@ -14,29 +14,36 @@ const phaseOf = (month: string) =>
   phases.find((p) => order.indexOf(month) >= order.indexOf(p.from) && order.indexOf(month) <= order.indexOf(p.to))?.label ?? "Cuối kỳ";
 
 const vn = (n: number, d = 0) => n.toLocaleString("vi-VN", { maximumFractionDigits: d, minimumFractionDigits: d });
+const rows = edupiaMonthly.map((m) => ({ month: m.month, roas: m.roas, growth: Math.round(m.revenue) / 100 }));
+const momText = (month: string) => {
+  const i = order.indexOf(month);
+  if (i <= 0) return "–";
+  const v = ((rows[i].growth - rows[i - 1].growth) / rows[i - 1].growth) * 100;
+  return `${v >= 0 ? "+" : ""}${vn(v)}%`;
+};
 const toIdx = (v: unknown) => (v === null || v === undefined || v === "" ? null : Number(v));
 
 export default function EdupiaChart() {
   const [active, setActive] = useState<number | null>(null);
-  const d = active !== null ? edupiaMonthly[active] : null;
+  const d = active !== null ? rows[active] : null;
 
   return (
     <div className="glass p-4 sm:p-6">
       <div>
         <p className="label">Power BI nội bộ · T05/2025 – T09/2026</p>
-        <h3 className="mt-1 text-lg font-bold">Doanh thu, chi phí quảng cáo (chỉ số) & ROAS</h3>
+        <h3 className="mt-1 text-lg font-bold">Tăng trưởng doanh thu & ROAS theo tháng</h3>
       </div>
 
       <div className="mt-4 grid grid-cols-3 gap-2 text-center sm:gap-3">
-        <Stat label={d ? `Chỉ số doanh thu ${d.month}` : "Tăng trưởng doanh thu"} value={d ? vn(d.revenue) : "7,2 lần"} color="text-fg" />
-        <Stat label={d ? `Chỉ số chi phí ${d.month}` : "ROAS đỉnh (T06/26)"} value={d ? vn(d.cost) : "3,91x"} color={d ? "text-cost" : "text-good"} />
+        <Stat label={d ? `Tăng trưởng ${d.month}` : "Tăng trưởng đỉnh (T06/26)"} value={d ? `${vn(d.growth, 1)} lần` : "7,2 lần"} color="text-fg" />
+        <Stat label={d ? "So với tháng trước" : "ROAS đỉnh (T06/26)"} value={d ? momText(d.month) : "3,91x"} color={d ? "text-brand" : "text-good"} />
         <Stat label={d ? `ROAS ${d.month}` : "ROAS trung bình"} value={d ? `${vn(d.roas, 1)}x` : "2,42x"} color="text-lime" />
       </div>
 
       <div className="mt-4 h-[280px] sm:h-[340px]">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart
-            data={edupiaMonthly}
+            data={rows}
             margin={{ top: 10, right: 0, left: -18, bottom: 0 }}
             onMouseMove={(s) => setActive(toIdx(s?.activeTooltipIndex))}
             onMouseLeave={() => setActive(null)}
@@ -46,12 +53,11 @@ export default function EdupiaChart() {
               <ReferenceArea key={p.label} yAxisId="v" x1={p.from} x2={p.to} fill={i === 2 ? "#d4ff3f" : "#5b8cff"} fillOpacity={i === 2 ? 0.07 : 0.03} />
             ))}
             <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#8a93a8" }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
-            <YAxis yAxisId="v" tick={{ fontSize: 10, fill: "#8a93a8" }} tickLine={false} axisLine={false} />
+            <YAxis yAxisId="v" tick={{ fontSize: 10, fill: "#8a93a8" }} tickFormatter={(v) => `${v}x`} tickLine={false} axisLine={false} />
             <YAxis yAxisId="r" orientation="right" domain={[0, 5]} tick={{ fontSize: 10, fill: "#d4ff3f" }} tickFormatter={(v) => `${v}x`} tickLine={false} axisLine={false} width={34} />
             <Tooltip content={<EduTip />} cursor={{ fill: "rgba(255,255,255,0.06)" }} />
             <Legend verticalAlign="top" height={26} iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: "#8a93a8" }} />
-            <Bar yAxisId="v" name="Doanh thu (chỉ số)" dataKey="revenue" fill="#5b8cff" radius={[4, 4, 0, 0]} maxBarSize={18} />
-            <Bar yAxisId="v" name="Chi phí QC (chỉ số)" dataKey="cost" fill="#ff7a45" radius={[4, 4, 0, 0]} maxBarSize={18} />
+            <Bar yAxisId="v" name="Tăng trưởng doanh thu (lần so với T05/2025)" dataKey="growth" fill="#5b8cff" radius={[4, 4, 0, 0]} maxBarSize={22} />
             <Line yAxisId="r" name="ROAS" dataKey="roas" stroke="#d4ff3f" strokeWidth={2.5} dot={{ r: 3, fill: "#d4ff3f" }} activeDot={{ r: 6, fill: "#d4ff3f", stroke: "#06080d", strokeWidth: 2 }} />
           </ComposedChart>
         </ResponsiveContainer>
@@ -66,32 +72,25 @@ export default function EdupiaChart() {
           </div>
         ))}
       </div>
-      <p className="mt-3 text-xs text-muted">Rê chuột hoặc chạm vào từng tháng để xem chi tiết. Chỉ số: doanh thu T05/2025 = 100; chi phí dùng cùng thang đo nên ROAS = Doanh thu / Chi phí. Số tuyệt đối được ẩn để bảo mật dữ liệu công ty. T09/2026 chưa trọn tháng.</p>
+      <p className="mt-3 text-xs text-muted">Rê chuột hoặc chạm vào từng tháng để xem chi tiết. Cột: doanh thu tháng đó gấp bao nhiêu lần T05/2025. ROAS = Doanh thu / Chi phí quảng cáo. Số tuyệt đối được ẩn để bảo mật dữ liệu công ty. T09/2026 chưa trọn tháng.</p>
     </div>
   );
 }
 
-type EduRow = (typeof edupiaMonthly)[number];
+type EduRow = (typeof rows)[number];
 
 function EduTip({ active, payload }: { active?: boolean; payload?: { payload: EduRow }[] }) {
   if (!active || !payload?.length) return null;
   const m = payload[0].payload;
-  const i = order.indexOf(m.month);
-  const prev = i > 0 ? edupiaMonthly[i - 1] : null;
-  const mom = prev ? ((m.revenue - prev.revenue) / prev.revenue) * 100 : null;
   return (
-    <div className="min-w-[200px] rounded-xl border border-white/10 bg-[#0d1220]/95 px-3.5 py-3 text-xs shadow-xl backdrop-blur">
+    <div className="min-w-[190px] rounded-xl border border-white/10 bg-[#0d1220]/95 px-3.5 py-3 text-xs shadow-xl backdrop-blur">
       <div className="mb-2 flex items-center justify-between gap-3">
         <span className="text-sm font-bold text-fg">{m.month}</span>
         <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-muted">{phaseOf(m.month)}</span>
       </div>
-      <Row dot="#5b8cff" k="Doanh thu (chỉ số)" v={vn(m.revenue)} />
-      <Row dot="#ff7a45" k="Chi phí QC (chỉ số)" v={vn(m.cost)} />
+      <Row dot="#5b8cff" k="Doanh thu gấp T05/2025" v={`${vn(m.growth, 1)} lần`} />
       <Row dot="#d4ff3f" k="ROAS" v={`${vn(m.roas, 1)}x`} />
-      <Row k="Gấp T05/2025" v={`${vn(m.revenue / 100, 1)} lần`} />
-      {mom !== null && (
-        <Row k="So với tháng trước" v={`${mom >= 0 ? "+" : ""}${vn(mom, 0)}%`} color={mom >= 0 ? "#2ee59d" : "#ff6b6b"} />
-      )}
+      {order.indexOf(m.month) > 0 && <Row k="So với tháng trước" v={momText(m.month)} color={momText(m.month).startsWith("-") ? "#ff6b6b" : "#2ee59d"} />}
     </div>
   );
 }
