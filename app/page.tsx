@@ -60,11 +60,16 @@ export default function Home() {
               </p>
             ))}
             <div className="mt-7 flex flex-wrap gap-2.5">
-              <a href="#demo" className="group rounded-2xl bg-fg px-5 py-3.5 text-sm font-bold text-black transition hover:bg-lime">
-                Dùng thử công cụ <span className="inline-block transition group-hover:translate-x-1">→</span>
+              <a href={profile.cv} download="Phan-Quang-Huy-CV.pdf" target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-2xl bg-fg px-5 py-3.5 text-sm font-bold text-black transition hover:bg-lime">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" /></svg>
+                Tải CV (PDF)
               </a>
-              <a href={`mailto:${profile.email}`} className="rounded-2xl border border-line bg-white/5 px-5 py-3.5 text-sm font-bold transition hover:border-white/30">
-                {profile.email}
+              <a href={profile.zalo} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-2xl border border-[#0068ff]/60 bg-[#0068ff]/15 px-5 py-3.5 text-sm font-bold transition hover:bg-[#0068ff]/30">
+                <span className="grid h-5 w-5 place-items-center rounded-md bg-[#0068ff] text-[9px] font-extrabold text-white">Z</span>
+                Nhắn Zalo
+              </a>
+              <a href="#demo" className="group rounded-2xl border border-line bg-white/5 px-5 py-3.5 text-sm font-bold transition hover:border-white/30">
+                Dùng thử công cụ <span className="inline-block transition group-hover:translate-x-1">→</span>
               </a>
             </div>
           </Reveal>
@@ -251,6 +256,14 @@ export default function Home() {
                 </a>
                 <a href={`tel:${tel}`} className="rounded-2xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-bold transition hover:bg-white/10">
                   {profile.phone}
+                </a>
+                <a href={profile.zalo} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-2xl border border-[#0068ff]/60 bg-[#0068ff]/15 px-5 py-3.5 text-sm font-bold transition hover:bg-[#0068ff]/30">
+                  <span className="grid h-5 w-5 place-items-center rounded-md bg-[#0068ff] text-[9px] font-extrabold text-white">Z</span>
+                  Zalo
+                </a>
+                <a href={profile.cv} download="Phan-Quang-Huy-CV.pdf" target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-bold transition hover:bg-white/10">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" /></svg>
+                  Tải CV
                 </a>
               </div>
             </div>

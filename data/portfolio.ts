@@ -6,6 +6,8 @@ export const profile = {
   tagline: "Growth Strategy & AI Automation",
   email: "QuanghuyMkt79@gmail.com",
   phone: "0372 160 496",
+  zalo: "https://zalo.me/0372160496",
+  cv: "cv/Phan-Quang-Huy-CV.pdf", // file nằm trong public/cv — thay file này khi cập nhật CV
   since: "05/2020",
   markets: "Việt Nam · Mỹ · Châu Âu",
   summary: [
