@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #06080d;
+  --color-fg: #eef1f7;
+  --color-muted: #8a93a8;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-brand: #5b8cff;
+  --color-lime: #d4ff3f;
+  --color-cost: #ff7a45;
+  --color-good: #2ee59d;
+  --color-bad: #ff5c5c;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Nền: lưới mờ + vầng sáng */
+.bg-scene {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(700px 500px at 15% -5%, rgba(91, 140, 255, 0.28), transparent 60%),
+    radial-gradient(600px 420px at 95% 10%, rgba(212, 255, 63, 0.10), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(91, 140, 255, 0.14), transparent 60%);
+}
+.bg-scene::after {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+}
+
+@layer components {
+  .glass {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+    border: 1px solid var(--color-line);
+    border-radius: 22px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  /* Ánh sáng theo con trỏ */
+  .spot::before {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, -200px), rgba(91,140,255,0.16), transparent 45%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .spot:hover::before { opacity: 1; }
+
+  .grad-text {
+    background: linear-gradient(100deg, #fff 10%, #b9cbff 45%, var(--color-lime) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--color-line); background: rgba(255,255,255,0.04);
+    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+  }
+  .label { font-size: 12px; font-weight: 600; color: var(--color-muted); }
+}
+
+/* Hiện dần khi cuộn */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Dải logo chạy */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 32s linear infinite; }
+
+@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+input[type="range"] { accent-color: var(--color-lime); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Không để phần tử con trong grid đẩy tràn chiều ngang trên điện thoại */
+.grid > * { min-width: 0; }
