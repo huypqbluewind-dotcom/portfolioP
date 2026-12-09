@@ -11,8 +11,8 @@ export const profile = {
   since: "05/2020",
   markets: "Việt Nam · Mỹ · Châu Âu",
   summary: [
-    "Chuyên gia Performance Marketing với hơn 6 năm thực chiến, trực tiếp quản trị ngân sách 2–2,5 tỷ VNĐ/tháng và thúc đẩy tăng trưởng doanh thu đa thị trường (Việt Nam, Mỹ, Châu Âu).",
-    "Thế mạnh cốt lõi trong việc xây dựng chiến lược vít ngân sách đa nền tảng (Meta, TikTok, Zalo), tối ưu chuyển đổi toàn phễu bằng dữ liệu và tự động hóa quy trình vận hành thông qua AI & Marketing Automation để tối đa hóa biên lợi nhuận.",
+    "Performance Marketer với hơn 6 năm kinh nghiệm thực chiến tại Việt Nam, Mỹ và châu Âu, trực tiếp quản trị ngân sách quảng cáo 2–2,5 tỷ VNĐ/tháng và chịu trách nhiệm về doanh thu, ROAS.",
+    "Thế mạnh: scale ngân sách đa nền tảng (Meta, TikTok, Zalo) có kiểm soát, tối ưu chuyển đổi toàn phễu bằng dữ liệu và tự động hóa vận hành bằng AI để giữ biên lợi nhuận khi mở rộng.",
   ],
 };
 
@@ -42,7 +42,7 @@ export const highlights = [
   {
     metric: "Global Ecommerce (US & EU) · Freelance",
     value: "~90.400 USD/tháng",
-    context: "Ngân sách cao điểm 1.500–2.500 USD/ngày, ROAS tổng hợp 2,26x có lãi ròng.",
+    context: "Tháng cao điểm: ~40.000 USD chi phí (TB ~1.300 USD/ngày, ngày cao nhất 1.500–2.500 USD), ROAS tổng hợp 2,26x có lãi ròng.",
   },
   {
     metric: "Tự động hóa & tỷ lệ chốt",
@@ -228,7 +228,7 @@ export const experience = [
           "Triển khai Meta Ads, thử nghiệm TikTok Ads và TikTok Shop.",
           "Phối hợp chiến dịch KOL đạt 6 triệu lượt tiếp cận, 36 triệu lượt xem.",
         ],
-        results: ["-20% CPA", "ROAS 2–2,5x", "1,5–2 tỷ/tháng"],
+        results: ["-20% CPA", "ROAS 2–2,5x", "36 triệu view KOL"],
       },
     ],
   },
@@ -244,7 +244,7 @@ export const experience = [
           "Nghiên cứu thị trường, test 7–8 sản phẩm/tuần tại Mỹ và châu Âu.",
           "Product Testing, Creative Testing và Budget Scaling trên Meta Ads; tối ưu phễu, AOV.",
         ],
-        results: ["1.500–2.500 USD/ngày", "~90.400 USD/tháng", "ROAS 2,26x"],
+        results: ["~40.000 USD chi phí/tháng cao điểm", "~90.400 USD doanh thu/tháng", "ROAS 2,26x"],
       },
     ],
   },

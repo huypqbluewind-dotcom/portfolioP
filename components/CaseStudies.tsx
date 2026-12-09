@@ -100,7 +100,7 @@ function Kol() {
           <div>
             <p className="text-3xl font-extrabold sm:text-4xl">6 tr · 36 tr</p>
             <p className="mt-1 text-sm text-fg/70">lượt tiếp cận · lượt xem tự nhiên & trả phí</p>
-            <p className="mt-2 text-sm font-semibold text-lime">Babilala – Uniclass 1,5–2 tỷ/tháng · ROAS 2,0–2,5x · -20% CPA</p>
+            <p className="mt-2 text-sm font-semibold text-lime">Babilala – Uniclass · ROAS 2,0–2,5x · -20% CPA · 6 triệu reach, 36 triệu view KOL</p>
           </div>
         </div>
       </div>
@@ -182,7 +182,7 @@ function Global() {
         "Tự thiết lập Meta Pixel + CAPI để chuẩn hóa tín hiệu Purchase.",
         "Tối ưu AOV và phễu thanh toán để giữ biên lợi nhuận khi tăng ngân sách.",
       ]}
-      result={["1.500–2.500 USD/ngày giai đoạn cao điểm", "~90.400 USD doanh thu/tháng", "~40.000 USD chi phí → ROAS 2,26x có lãi ròng"]}
+      result={["Tháng cao điểm: ~40.000 USD chi phí → ~90.400 USD doanh thu", "ROAS 2,26x có lãi ròng", "Chi phí TB ~1.300 USD/ngày, ngày cao nhất 1.500–2.500 USD"]}
     />
   );
 }
