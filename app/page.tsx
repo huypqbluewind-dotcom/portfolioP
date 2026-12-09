@@ -26,13 +26,13 @@ export default function Home() {
 
       {/* NAV dạng viên thuốc nổi */}
       <header className="fixed inset-x-0 top-3 z-40 px-3">
-        <div className="glass mx-auto flex max-w-3xl items-center gap-2 !rounded-full py-1.5 pl-4 pr-1.5">
+        <div className="mx-auto flex max-w-3xl items-center gap-2 rounded-full border border-[#5b8cff]/50 bg-gradient-to-b from-[#202b4a] to-[#151d33] py-1.5 pl-4 pr-1.5 shadow-[0_0_0_1px_rgba(91,140,255,0.15),0_12px_40px_-8px_rgba(91,140,255,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl">
           <a href="#top" className="shrink-0 text-sm font-extrabold tracking-tight">
             PQH<span className="text-lime">.</span>
           </a>
           <nav className="flex flex-1 gap-0.5 overflow-x-auto text-[13px] [scrollbar-width:none]">
             {nav.map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="shrink-0 rounded-full px-3 py-1.5 text-muted transition hover:bg-white/5 hover:text-fg">
+              <a key={id} href={`#${id}`} className="shrink-0 rounded-full px-3 py-1.5 font-semibold text-white/90 transition hover:bg-white/15 hover:text-white">
                 {label}
               </a>
             ))}
