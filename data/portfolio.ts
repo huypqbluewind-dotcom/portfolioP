@@ -19,7 +19,7 @@ export const profile = {
 export const heroKpis = [
   { value: 2.5, prefix: "", suffix: " tỷ", decimals: 1, label: "Ngân sách quản trị / tháng", note: "2,0 – 2,5 tỷ VNĐ" },
   { value: 7.2, prefix: "", suffix: " lần", decimals: 1, label: "Tăng trưởng doanh thu Edupia", note: "T05/2025 → T06/2026 · ROAS TB 2,42x" },
-  { value: 18, prefix: "", suffix: " lần", decimals: 0, label: "Tăng trưởng GMV TikTok Shop", note: "~30 tr → ~540 tr/tháng · ROI 50,7x" },
+  { value: 18, prefix: "", suffix: " lần", decimals: 0, label: "Tăng trưởng GMV TikTok Shop", note: "T10/2025 → TB 2026 · ROI 50,7x" },
   { value: 70, prefix: "", suffix: "%", decimals: 0, label: "Tỷ lệ thu SĐT nhờ AI Chatbot", note: "từ 25–30%" },
 ];
 
@@ -37,7 +37,7 @@ export const highlights = [
   {
     metric: "TikTok Shop GMV Max (Seleen.me)",
     value: "GMV tăng ~18 lần",
-    context: "Tiếp nhận T11/2025 khi GMV ~30 triệu/tháng → TB ~540 triệu/tháng năm 2026, đỉnh 740 triệu. 119,6 triệu chi phí QC → 6,07 tỷ GMV, 16.587 đơn, CPO 7.211đ.",
+    context: "Tiếp nhận T11/2025 khi shop gần như chưa có đơn → GMV trung bình/tháng năm 2026 gấp ~18 lần, đỉnh gấp ~25 lần (T10/2026). ROI GMV Max 50,7x, CPO 7.211đ.",
   },
   {
     metric: "Global Ecommerce (US & EU) · Freelance",
@@ -96,12 +96,13 @@ export const pillars = [
   },
 ];
 
-export type CaseKey = "edupia" | "kol" | "tiktok" | "global" | "ai";
+export type CaseKey = "edupia" | "kol" | "tiktok" | "seleen" | "global" | "ai";
 
 export const caseTabs: { key: CaseKey; label: string; industry: string }[] = [
   { key: "edupia", label: "Edupia x7,2", industry: "EdTech" },
   { key: "kol", label: "KOL/KOC", industry: "EdTech" },
   { key: "tiktok", label: "TikTok Shop", industry: "E-commerce" },
+  { key: "seleen", label: "Seleen · TikTok → Meta", industry: "Thời trang" },
   { key: "global", label: "Global Dropship", industry: "E-commerce" },
   { key: "ai", label: "AI & Automation", industry: "Vận hành" },
 ];
@@ -115,32 +116,33 @@ export const kolCampaigns = [
 ];
 
 export const tiktokStats = [
-  { label: "GMV 2026 (đến 9/12)", value: "6,07 tỷ", delta: "TB ~540 triệu/tháng", good: true },
-  { label: "Tăng trưởng GMV/tháng", value: "~18 lần", delta: "so với T10/2025 (~30 triệu)", good: true },
-  { label: "Chi phí QC 2026", value: "119,6 triệu", delta: "~2% GMV", good: true },
-  { label: "Đơn hàng 2026", value: "16.587", delta: "Giá trị TB ~366K/đơn", good: true },
+  { label: "GMV TB/tháng 2026", value: "x18", delta: "so với T10/2025", good: true },
+  { label: "Tháng cao nhất", value: "x25", delta: "T10/2026", good: true },
+  { label: "Số đơn TB/tháng", value: "x18", delta: "so với T10/2025", good: true },
+  { label: "Chi phí QC / GMV", value: "~2%", delta: "năm 2026", good: true },
   { label: "ROI GMV Max 2026", value: "50,7x", delta: "CPO 7.211đ", good: true },
 ];
 
-// Seleen.me – GMV & chi phí QC theo tháng (triệu VNĐ), CPO (VNĐ), dữ liệu TikTok Seller Center. Huy tiếp nhận từ T11/2025.
+// Seleen.me – dữ liệu TikTok Seller Center. Số tuyệt đối đã ẩn để bảo mật dữ liệu của shop.
+// gmv, orders = CHỈ SỐ (T10/2025 = 100). roi = GMV / chi phí QC; cpo = chi phí QC / đơn (VNĐ). Huy tiếp nhận từ T11/2025.
 export const tiktokMonthly = [
-  { month: "T07/25", gmv: 0.4, roi: 1.2, orders: 1, spend: 0.32, cpo: 322803 },
-  { month: "T08/25", gmv: 4.1, roi: 23.5, orders: 10, spend: 0.18, cpo: 17640 },
-  { month: "T09/25", gmv: 28.8, roi: 5.2, orders: 73, spend: 5.54, cpo: 75913 },
-  { month: "T10/25", gmv: 29.9, roi: 9.1, orders: 80, spend: 3.27, cpo: 40814 },
-  { month: "T11/25", gmv: 124.8, roi: 30.1, orders: 339, spend: 4.14, cpo: 12221 },
-  { month: "T12/25", gmv: 158.5, roi: 32.3, orders: 422, spend: 4.9, cpo: 11611 },
-  { month: "T01/26", gmv: 379.4, roi: 38.4, orders: 997, spend: 9.89, cpo: 9915 },
-  { month: "T02/26", gmv: 95.3, roi: 25.7, orders: 276, spend: 3.71, cpo: 13432 },
-  { month: "T03/26", gmv: 522.4, roi: 49.2, orders: 1504, spend: 10.63, cpo: 7065 },
-  { month: "T04/26", gmv: 612.3, roi: 44.3, orders: 1653, spend: 13.81, cpo: 8354 },
-  { month: "T05/26", gmv: 646.8, roi: 124.0, orders: 1798, spend: 5.21, cpo: 2900 },
-  { month: "T06/26", gmv: 623.2, roi: 47.9, orders: 1723, spend: 13.0, cpo: 7546 },
-  { month: "T07/26", gmv: 580.2, roi: 49.5, orders: 1606, spend: 11.73, cpo: 7303 },
-  { month: "T08/26", gmv: 521.2, roi: 40.1, orders: 1413, spend: 12.99, cpo: 9194 },
-  { month: "T09/26", gmv: 655.3, roi: 40.2, orders: 1780, spend: 16.31, cpo: 9161 },
-  { month: "T10/26", gmv: 740.0, roi: 90.2, orders: 1992, spend: 8.21, cpo: 4119 },
-  { month: "T11/26", gmv: 561.3, roi: 52.4, orders: 1486, spend: 10.71, cpo: 7209 },
+  { month: "T07/25", gmv: 1, orders: 1, roi: 1.2, cpo: 322803 },
+  { month: "T08/25", gmv: 14, orders: 12, roi: 23.5, cpo: 17640 },
+  { month: "T09/25", gmv: 96, orders: 91, roi: 5.2, cpo: 75913 },
+  { month: "T10/25", gmv: 100, orders: 100, roi: 9.1, cpo: 40814 },
+  { month: "T11/25", gmv: 417, orders: 424, roi: 30.1, cpo: 12221 },
+  { month: "T12/25", gmv: 530, orders: 528, roi: 32.3, cpo: 11611 },
+  { month: "T01/26", gmv: 1269, orders: 1246, roi: 38.4, cpo: 9915 },
+  { month: "T02/26", gmv: 319, orders: 345, roi: 25.7, cpo: 13432 },
+  { month: "T03/26", gmv: 1747, orders: 1880, roi: 49.2, cpo: 7065 },
+  { month: "T04/26", gmv: 2048, orders: 2066, roi: 44.3, cpo: 8354 },
+  { month: "T05/26", gmv: 2163, orders: 2248, roi: 124.0, cpo: 2900 },
+  { month: "T06/26", gmv: 2084, orders: 2154, roi: 47.9, cpo: 7546 },
+  { month: "T07/26", gmv: 1940, orders: 2008, roi: 49.5, cpo: 7303 },
+  { month: "T08/26", gmv: 1743, orders: 1766, roi: 40.1, cpo: 9194 },
+  { month: "T09/26", gmv: 2192, orders: 2225, roi: 40.2, cpo: 9161 },
+  { month: "T10/26", gmv: 2475, orders: 2490, roi: 90.2, cpo: 4119 },
+  { month: "T11/26", gmv: 1877, orders: 1858, roi: 52.4, cpo: 7209 },
 ];
 
 export const aiTools = [
@@ -198,8 +200,8 @@ export const experience = [
         name: "TikTok Shop GMV Max",
         period: "",
         points: [
-          "Tiếp nhận shop khi GMV chỉ ~30 triệu/tháng; vận hành GMV Max, chọn Hero SKU, duy trì nhịp video ngắn.",
-          "Năm 2026: 6,07 tỷ GMV, 16.587 đơn với 119,6 triệu chi phí QC; đỉnh 740 triệu (T10/2026).",
+          "Tiếp nhận shop khi gần như chưa có đơn; vận hành GMV Max, chọn Hero SKU, duy trì nhịp video ngắn.",
+          "Năm 2026: GMV trung bình/tháng gấp ~18 lần T10/2025, tháng cao nhất gấp ~25 lần (T10/2026); chi phí QC chỉ ~2% GMV.",
         ],
         results: ["GMV ~18 lần/tháng", "ROI 50,7x", "CPO 7.211đ"],
       },

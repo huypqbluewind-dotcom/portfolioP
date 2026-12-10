@@ -1,6 +1,7 @@
 import CaseStudies from "@/components/CaseStudies";
 import ChatbotDemo from "@/components/ChatbotDemo";
 import HeroDashboard from "@/components/HeroDashboard";
+import SeleenPipelineDemo from "@/components/SeleenPipelineDemo";
 import DemoSection from "@/components/DemoSection";
 import { CountUp, Glass, Reveal, Section } from "@/components/ui";
 import { experience, heroKpis, highlights, pillars, profile, skills } from "@/data/portfolio";
@@ -11,6 +12,7 @@ const nav = [
   ["phuong-phap", "Phương pháp"],
   ["demo", "Ads Optimizer"],
   ["chatbot", "AI Chatbot"],
+  ["auto-ads", "Auto Ads"],
   ["kinh-nghiem", "Kinh nghiệm"],
 ];
 
@@ -26,7 +28,7 @@ export default function Home() {
 
       {/* NAV dạng viên thuốc nổi */}
       <header className="fixed inset-x-0 top-3 z-40 px-3">
-        <div className="mx-auto flex max-w-3xl items-center gap-2 rounded-full border border-[#5b8cff]/50 bg-gradient-to-b from-[#202b4a] to-[#151d33] py-1.5 pl-4 pr-1.5 shadow-[0_0_0_1px_rgba(91,140,255,0.15),0_12px_40px_-8px_rgba(91,140,255,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[860px] items-center gap-2 rounded-full border border-[#5b8cff]/50 bg-gradient-to-b from-[#202b4a] to-[#151d33] py-1.5 pl-4 pr-1.5 shadow-[0_0_0_1px_rgba(91,140,255,0.15),0_12px_40px_-8px_rgba(91,140,255,0.45),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl">
           <a href="#top" className="shrink-0 text-sm font-extrabold tracking-tight">
             PQH<span className="text-lime">.</span>
           </a>
@@ -168,6 +170,13 @@ export default function Home() {
           </Reveal>
           <Reveal>
             <ChatbotDemo />
+          </Reveal>
+        </Section>
+
+        {/* AUTO ADS — SELEEN */}
+        <Section id="auto-ads" kicker="Dùng thử" title="Auto Ads: từ video TikTok lên quảng cáo Meta." sub="Job chạy mỗi sáng cho shop thời trang Seleen: lấy video mới, tra giá và tồn kho, ghép khung giá, đăng Facebook Page rồi tạo ad gắn UTM. Video không đạt điều kiện được giữ lại chờ người duyệt.">
+          <Reveal>
+            <SeleenPipelineDemo />
           </Reveal>
         </Section>
 

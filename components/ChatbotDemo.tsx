@@ -48,38 +48,38 @@ function detect(text: string): { intents: Intent[]; primary: Intent; grade?: str
 }
 
 function reply(intent: Intent, grade?: string, hasPhone?: boolean): { text: string; chips: string[] } {
-  const ask = hasPhone ? "" : " Ba mẹ cho cô xin SĐT/Zalo để cô gửi lịch học thử phù hợp nhé ạ?";
+  const ask = hasPhone ? "" : " Ba mẹ cho cô xin SĐT/Zalo để cô gửi thông tin chi tiết nhé ạ?";
   switch (intent) {
     case "greet":
       return { text: "Dạ cô chào ba mẹ ạ 💚 Con nhà mình đang học lớp mấy để cô tư vấn lộ trình phù hợp nhất ạ?", chips: ["Lớp 6 ạ", "Lớp 2", "Học phí bao nhiêu?"] };
     case "grade":
       return {
-        text: `Dạ ${grade?.toLowerCase()} bên cô có lớp phù hợp rồi ạ! Con học online tại nhà, có giáo viên kèm sát và gửi báo cáo sau mỗi buổi học để ba mẹ nắm tiến độ. Hiện bên cô đang tặng buổi học thử và kiểm tra năng lực miễn phí.${ask}`,
+        text: `Dạ ${grade?.toLowerCase()} bên cô có lộ trình phù hợp rồi ạ! Con học online tại nhà, có giáo viên đồng hành và ba mẹ được cập nhật tiến độ thường xuyên. Bên cô có buổi học trải nghiệm để con làm quen trước.${ask}`,
         chips: hasPhone ? ["Học online có hiệu quả không?", "Cảm ơn cô"] : ["Học phí bao nhiêu?", "Con bị mất gốc", "Để mình suy nghĩ thêm", "0912 345 678"],
       };
     case "fee":
       return {
-        text: `Dạ học phí tuỳ lộ trình và trình độ hiện tại của con ạ, bên cô có nhiều gói linh hoạt theo tháng. Để báo chính xác, cô cần con làm bài kiểm tra năng lực 15 phút (miễn phí), sau đó cô gửi lộ trình và học phí cụ thể luôn ạ.${ask}`,
+        text: `Dạ học phí tuỳ lộ trình và trình độ hiện tại của con ạ. Để báo chính xác, cô cần trao đổi thêm một chút về việc học của con rồi gửi lộ trình và học phí cụ thể cho ba mẹ ạ.${ask}`,
         chips: hasPhone ? ["Cảm ơn cô"] : ["Con bị mất gốc", "Để mình suy nghĩ thêm", "0912 345 678"],
       };
     case "weak":
       return {
-        text: `Dạ ba mẹ đừng lo ạ, nhiều bạn mất gốc học lại từ nền tảng chỉ sau 1–2 tháng là theo kịp lớp 🌱 Bài kiểm tra miễn phí sẽ chỉ ra con hổng phần nào, rồi giáo viên xây lộ trình riêng cho con.${ask}`,
+        text: `Dạ ba mẹ đừng lo ạ, nhiều bạn bắt đầu lại từ nền tảng vẫn theo kịp lớp 🌱 Giáo viên sẽ đánh giá xem con cần củng cố phần nào rồi xây lộ trình phù hợp cho con.${ask}`,
         chips: hasPhone ? ["Cảm ơn cô"] : ["Học online có hiệu quả không?", "0912 345 678"],
       };
     case "online":
       return {
-        text: `Dạ câu hỏi rất đúng ạ! Lớp nhỏ, giáo viên tương tác trực tiếp và nhắc con tập trung, sau mỗi buổi ba mẹ nhận báo cáo chi tiết. Ba mẹ cứ cho con học thử 1 buổi miễn phí để tự đánh giá ạ.${ask}`,
+        text: `Dạ câu hỏi rất đúng ạ! Lớp được thiết kế để con tương tác nhiều với giáo viên, và ba mẹ theo dõi được tiến độ của con. Ba mẹ có thể cho con học trải nghiệm để tự đánh giá ạ.${ask}`,
         chips: hasPhone ? ["Cảm ơn cô"] : ["Để mình suy nghĩ thêm", "0912 345 678"],
       };
     case "hesitate":
       return {
-        text: `Dạ cô hiểu ạ, chọn lớp cho con thì ba mẹ cần cân nhắc kỹ 💚 Buổi học thử hoàn toàn miễn phí và không ràng buộc, ba mẹ xem con có hợp không rồi mới quyết định. Cô giữ giúp ba mẹ 1 suất trong tuần này nhé?${ask}`,
-        chips: hasPhone ? ["Cảm ơn cô"] : ["Ok cô, giữ giúp mình", "0912 345 678"],
+        text: `Dạ cô hiểu ạ, chọn lớp cho con thì ba mẹ cần cân nhắc kỹ 💚 Ba mẹ cứ để lại thông tin, cô gửi tài liệu và lộ trình tham khảo, không ràng buộc gì ạ.${ask}`,
+        chips: hasPhone ? ["Cảm ơn cô"] : ["Ok cô, gửi giúp mình", "0912 345 678"],
       };
     case "phone":
       return {
-        text: "Dạ cô đã nhận SĐT rồi ạ 🎉 Bộ phận tư vấn sẽ gọi cho ba mẹ trong 15 phút để xếp lịch kiểm tra năng lực và học thử cho con. Cảm ơn ba mẹ đã tin tưởng ạ!",
+        text: "Dạ cô đã nhận SĐT rồi ạ 🎉 Tư vấn viên sẽ liên hệ ba mẹ sớm để trao đổi chi tiết. Cảm ơn ba mẹ đã tin tưởng ạ!",
         chips: ["Học online có hiệu quả không?", "Cảm ơn cô"],
       };
     default:
@@ -316,7 +316,7 @@ export default function ChatbotDemo() {
 
           {tab === "ai" && (
             <TgBubble time="7:30">
-              <p className="font-bold">Growdemy AI Marketing Report</p>
+              <p className="font-bold">AI Marketing Report</p>
               <p className="text-[#6c7883]">Tự động lúc 07:30</p>
               <p className="mt-3 font-bold">TỔNG QUAN</p>
               <p>- Hội thoại phân tích: {stats.users}</p>
@@ -333,7 +333,7 @@ export default function ChatbotDemo() {
               <p>- Khách mới hỏi thông tin, chưa đến điểm chuyển đổi: {stats.newInfo}</p>
               <p>- Khách còn cân nhắc: {stats.hesitate}</p>
               <p className="mt-3 font-bold">ĐỀ XUẤT MARKETING</p>
-              <p>- {stats.weak >= stats.feeAsk / 2 ? "Test hook “mất gốc”, kiểm tra năng lực miễn phí và lộ trình nền tảng." : "Đẩy creative so sánh học phí – giá trị nhận được."}</p>
+              <p>- {stats.weak >= stats.feeAsk / 2 ? "Test hook “mất gốc” và lộ trình nền tảng." : "Đẩy creative so sánh học phí – giá trị nhận được."}</p>
               <p>- Tối ưu kịch bản trả lời học phí/lịch học để tăng tỷ lệ chuyển đổi ở lead ấm.</p>
             </TgBubble>
           )}

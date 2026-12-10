@@ -17,14 +17,14 @@ type AdSet = {
 };
 
 const SEED: AdSet[] = [
-  { id: "a1", name: "PH lo con học vẹt · UGC", project: "Edupia AI", platform: "Meta", budget: 3_000_000, on: true, data: { today: [2_100_000, 30], yesterday: [2_950_000, 41], "7d": [20_200_000, 276] } },
-  { id: "a2", name: "Sợ giao tiếp · KOL Review", project: "Edupia AI", platform: "Meta", budget: 4_000_000, on: true, data: { today: [2_900_000, 15], yesterday: [3_920_000, 22], "7d": [26_000_000, 190] } },
-  { id: "a3", name: "So sánh trung tâm · Static", project: "Edupia AI", platform: "Meta", budget: 2_000_000, on: true, data: { today: [1_400_000, 5], yesterday: [1_960_000, 9], "7d": [13_500_000, 70] } },
-  { id: "a4", name: "Học thử miễn phí · Video 15s", project: "Babilala", platform: "TikTok", budget: 2_500_000, on: true, data: { today: [1_800_000, 29], yesterday: [2_410_000, 38], "7d": [16_400_000, 250] } },
-  { id: "a5", name: "Điểm thi cuối kỳ · Story", project: "Babilala", platform: "TikTok", budget: 1_500_000, on: true, data: { today: [1_100_000, 10], yesterday: [1_470_000, 14], "7d": [10_000_000, 98] } },
-  { id: "a6", name: "Lookalike 3% · Carousel", project: "Edupia AI", platform: "Meta", budget: 3_500_000, on: true, data: { today: [2_500_000, 35], yesterday: [3_380_000, 47], "7d": [23_000_000, 320] } },
-  { id: "a7", name: "Mẹ bỉm · Tệp group", project: "Babilala", platform: "Meta", budget: 2_000_000, on: true, data: { today: [1_450_000, 0], yesterday: [1_900_000, 3], "7d": [12_800_000, 40] } },
-  { id: "a8", name: "Hero SKU · GMV Max", project: "Thời trang", platform: "TikTok", budget: 1_000_000, on: true, data: { today: [700_000, 12], yesterday: [980_000, 16], "7d": [6_700_000, 118] } },
+  { id: "a1", name: "PH lo con học vẹt · UGC", project: "Dự án A", platform: "Meta", budget: 3_000_000, on: true, data: { today: [2_100_000, 30], yesterday: [2_950_000, 41], "7d": [20_200_000, 276] } },
+  { id: "a2", name: "Sợ giao tiếp · KOL Review", project: "Dự án A", platform: "Meta", budget: 4_000_000, on: true, data: { today: [2_900_000, 15], yesterday: [3_920_000, 22], "7d": [26_000_000, 190] } },
+  { id: "a3", name: "So sánh trung tâm · Static", project: "Dự án A", platform: "Meta", budget: 2_000_000, on: true, data: { today: [1_400_000, 5], yesterday: [1_960_000, 9], "7d": [13_500_000, 70] } },
+  { id: "a4", name: "Học thử miễn phí · Video 15s", project: "Dự án B", platform: "TikTok", budget: 2_500_000, on: true, data: { today: [1_800_000, 29], yesterday: [2_410_000, 38], "7d": [16_400_000, 250] } },
+  { id: "a5", name: "Điểm thi cuối kỳ · Story", project: "Dự án B", platform: "TikTok", budget: 1_500_000, on: true, data: { today: [1_100_000, 10], yesterday: [1_470_000, 14], "7d": [10_000_000, 98] } },
+  { id: "a6", name: "Lookalike 3% · Carousel", project: "Dự án A", platform: "Meta", budget: 3_500_000, on: true, data: { today: [2_500_000, 35], yesterday: [3_380_000, 47], "7d": [23_000_000, 320] } },
+  { id: "a7", name: "Mẹ bỉm · Tệp group", project: "Dự án B", platform: "Meta", budget: 2_000_000, on: true, data: { today: [1_450_000, 0], yesterday: [1_900_000, 3], "7d": [12_800_000, 40] } },
+  { id: "a8", name: "Hero SKU · GMV Max", project: "Dự án C", platform: "TikTok", budget: 1_000_000, on: true, data: { today: [700_000, 12], yesterday: [980_000, 16], "7d": [6_700_000, 118] } },
 ];
 
 const RANGES: [Range, string][] = [
